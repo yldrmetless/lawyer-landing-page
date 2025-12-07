@@ -1,6 +1,8 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -8,10 +10,10 @@ interface MobileMenuProps {
 }
 
 const menuItems = [
-  { label: "Home", href: "#", isActive: true },
-  { label: "About Us", href: "#hakkimizda", isActive: false },
-  { label: "Services", href: "#hizmetlerimiz", isActive: false },
-  { label: "Blog", href: "#blog", isActive: false },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/#hizmetlerimiz" },
+  { label: "Blog", href: "/#blog" },
 ];
 
 const menuVariants = {
@@ -68,6 +70,8 @@ const itemVariants = {
 };
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+  const pathname = usePathname();
+  
   return (
     <AnimatePresence>
       {isOpen && (
@@ -87,12 +91,13 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             exit="closed"
           >
             {/* Logo */}
-            <a
-              href="#"
+            <Link
+              href="/"
+              onClick={onClose}
               className="text-xl font-bold text-gray-900 tracking-tight"
             >
               LOGO
-            </a>
+            </Link>
 
             {/* Close Button */}
             <button
@@ -119,37 +124,46 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
           {/* Menu Items */}
           <div className="flex flex-col items-center justify-center h-[calc(100vh-144px)] gap-6">
-            {menuItems.map((item, index) => (
-              <motion.a
-                key={item.label}
-                href={item.href}
-                onClick={onClose}
-                className={`text-xl font-medium transition-colors duration-200 ${
-                  item.isActive
-                    ? "text-law-orange"
-                    : "text-gray-800 hover:text-law-green"
-                }`}
-                custom={index}
-                variants={itemVariants}
-                initial="closed"
-                animate="open"
-              >
-                {item.label}
-              </motion.a>
-            ))}
+            {menuItems.map((item, index) => {
+              const isActive = pathname === item.href || (item.href === "/" && pathname === "/");
+              return (
+                <motion.div
+                  key={item.label}
+                  custom={index}
+                  variants={itemVariants}
+                  initial="closed"
+                  animate="open"
+                >
+                  <Link
+                    href={item.href}
+                    onClick={onClose}
+                    className={`text-xl font-medium transition-colors duration-200 ${
+                      isActive
+                        ? "text-law-orange"
+                        : "text-gray-800 hover:text-law-green"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </motion.div>
+              );
+            })}
 
             {/* CTA Button */}
-            <motion.a
-              href="#iletisim"
-              onClick={onClose}
-              className="mt-4 px-10 py-3 bg-law-orange text-white rounded-full font-medium text-lg hover:bg-law-orange-dark transition-colors duration-200"
+            <motion.div
               custom={menuItems.length}
               variants={itemVariants}
               initial="closed"
               animate="open"
             >
-              Contact Us
-            </motion.a>
+              <Link
+                href="/#iletisim"
+                onClick={onClose}
+                className="mt-4 px-10 py-3 bg-law-orange text-white rounded-full font-medium text-lg hover:bg-law-orange-dark transition-colors duration-200 inline-block"
+              >
+                Contact Us
+              </Link>
+            </motion.div>
           </div>
         </motion.div>
       )}

@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import MobileMenu from "./MobileMenu";
 
 const navItems = [
-  { label: "Hakkımızda", href: "#hakkimizda" },
-  { label: "Hizmetlerimiz", href: "#hizmetlerimiz" },
-  { label: "Blog", href: "#blog" },
+  { label: "Hakkımızda", href: "/about", isExternal: false },
+  { label: "Hizmetlerimiz", href: "/#hizmetlerimiz", isExternal: false },
+  { label: "Blog", href: "/#blog", isExternal: false },
 ];
 
 export default function Navbar() {
@@ -27,32 +28,32 @@ export default function Navbar() {
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-[72px]">
             {/* Logo */}
-            <a
-              href="#"
+            <Link
+              href="/"
               className="text-xl font-bold text-gray-900 tracking-tight"
             >
               LOGO
-            </a>
+            </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-8">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.label}
                   href={item.href}
                   className="text-gray-700 hover:text-law-green transition-colors duration-200 font-medium"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
-              <motion.a
-                href="#iletisim"
-                className="px-6 py-2.5 bg-law-orange text-white rounded-full font-medium hover:bg-law-orange-dark transition-colors duration-200"
-                whileHover={{ scale: 1.05, boxShadow: "0 4px 15px rgba(232, 168, 124, 0.4)" }}
-                whileTap={{ scale: 0.98 }}
-              >
-                İletişim
-              </motion.a>
+              <motion.div whileHover={{ scale: 1.05, boxShadow: "0 4px 15px rgba(232, 168, 124, 0.4)" }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  href="/#iletisim"
+                  className="px-6 py-2.5 bg-law-orange text-white rounded-full font-medium hover:bg-law-orange-dark transition-colors duration-200 inline-block"
+                >
+                  İletişim
+                </Link>
+              </motion.div>
             </div>
 
             {/* Mobile Menu Button */}
